@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Task Views">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div>
+          <h1 class="brand-title" id="brand-title">My Daily Tasks</h1>
+          <p class="brand-subtitle">Focus &amp; Flow</p>
+        </div>
+      </div>
+
+      <!-- User Profile / Name Card -->
+      <div class="profile-card" aria-label="Personalization">
+        <div class="profile-display" id="profile-display">
+          <div class="profile-info">
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">👋</span>
+            <div>
+              <p class="profile-label">Workspace Owner</p>
+              <p class="profile-name" id="profile-name">Guest</p>
+            </div>
+          </div>
+          <button type="button" class="btn-link" id="edit-name-btn">Set Name</button>
+        </div>
+
+        <form class="profile-form" id="profile-form" hidden>
+          <label for="user-name-input" class="sr-only">Your name</label>
+          <input
+            type="text"
+            id="user-name-input"
+            class="profile-input"
+            placeholder="Enter your name..."
+            maxlength="30"
+            autocomplete="given-name"
+          />
+          <div class="profile-form-actions">
+            <button type="submit" class="btn-small-primary">Save</button>
+            <button type="button" class="btn-small-ghost" id="cancel-name-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <nav class="nav-group" aria-label="Filter navigation">
+        <p class="nav-label">Views</p>
+        <button type="button" class="nav-btn is-active" data-filter="all">
+          <span>All Tasks</span>
+          <span class="nav-badge" id="nav-count-all">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-filter="active">
+          <span>Active</span>
+          <span class="nav-badge" id="nav-count-active">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-filter="completed">
+          <span>Completed</span>
+          <span class="nav-badge" id="nav-count-completed">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <strong>Quick Tip</strong>
+        <p>Press <kbd>Enter</kbd> to add a task fast, or click a task's text to edit it.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="time-greeting">Daily Workspace</p>
+          <h2 class="welcome-title" id="welcome-title">Welcome back — let's make today count.</h2>
+          <p class="welcome-subtitle" id="welcome-subtitle">
+            Organise your priorities, check off progress, and stay on track.
+          </p>
+        </div>
+        <div class="date-pill" id="current-date" aria-live="polite"></div>
+      </header>
+
+      <!-- Task Statistics Cards -->
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Active</span>
+          <span class="stat-value stat-active" id="stat-active">0</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value stat-completed" id="stat-completed">0</span>
+        </article>
+      </section>
+
+      <!-- Task Input Form -->
+      <section class="composer-card" aria-label="Add a new task">
+        <form id="task-form" class="composer-form" novalidate>
+          <label for="task-input" class="sr-only">New task description</label>
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="What needs to get done today?"
+            autocomplete="off"
+            maxlength="200"
+          />
+          <button type="submit" class="btn-primary" id="add-task-btn">
+            Add Task
+          </button>
+        </form>
+        <p class="validation-msg" id="validation-msg" role="alert" aria-live="polite"></p>
+      </section>
+
+      <!-- Filter Tabs & Task List -->
+      <section class="tasks-panel" aria-label="Task list">
+        <div class="panel-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-tab is-active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="active">Active</button>
+            <button type="button" class="filter-tab" data-filter="completed">Completed</button>
+          </div>
+          <span class="panel-meta" id="visible-summary">Showing 0 tasks</span>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <!-- Friendly Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🌿</div>
+          <h3 class="empty-title" id="empty-title">No tasks here yet</h3>
+          <p class="empty-desc" id="empty-desc">
+            Add your first task above to start building momentum today.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
